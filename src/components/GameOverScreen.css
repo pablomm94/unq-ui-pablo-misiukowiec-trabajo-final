@@ -17,6 +17,7 @@
   .game-over__subtitle {
     color: #444444;
     font-size: 15px;
+    line-height: 1.4;
     margin-bottom: 18px;
   }
   

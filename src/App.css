@@ -45,7 +45,7 @@
   
   @media (max-width: 920px) {
     .app-layout {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   
     .app-layout__center,
@@ -61,10 +61,14 @@
     .app-layout__right {
       order: 3;
     }
+  
+    .app-layout--finished .app-layout__right {
+      grid-column: 1 / -1;
+    }
   }
   
   @media (max-width: 620px) {
     .app-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }

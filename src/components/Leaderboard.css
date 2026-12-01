@@ -22,14 +22,27 @@
   
   .leaderboard__table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 14px;
     text-align: left;
   }
   
+  .leaderboard__table th:nth-child(1) {
+    width: 30px;
+  }
+  
+  .leaderboard__table th:nth-child(3) {
+    width: 68px;
+  }
+  
+  .leaderboard__table th:nth-child(4) {
+    width: 74px;
+  }
+  
   .leaderboard__table th,
   .leaderboard__table td {
-    padding: 8px 10px;
+    padding: 8px 6px;
     border-bottom: 1px solid #e0e0e0;
     color: #222222;
   }
@@ -45,7 +58,6 @@
   }
   
   .leaderboard__name {
-    max-width: 130px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -56,9 +68,17 @@
     color: #084298;
   }
   
-  @media (max-width: 480px) {
+  @media (max-width: 920px) {
+    .leaderboard {
+      padding: 16px 12px;
+    }
+  
+    .leaderboard__table {
+      font-size: 13px;
+    }
+  
     .leaderboard__table th,
     .leaderboard__table td {
-      padding: 8px 6px;
+      padding: 8px 4px;
     }
   }

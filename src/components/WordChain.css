@@ -36,23 +36,26 @@
   .word-chain__item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     background-color: #f1f1f1;
     border: 1px solid #cccccc;
     border-radius: 4px;
-    padding: 5px 10px;
+    padding: 5px 12px 7px;
     max-width: 100%;
     overflow-wrap: anywhere;
   }
   
   .word-chain__word {
+    font-size: 16px;
     font-weight: 600;
+    line-height: 20px;
     color: #111111;
   }
   
   .word-chain__points {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 20px;
     color: #084298;
   }
   
