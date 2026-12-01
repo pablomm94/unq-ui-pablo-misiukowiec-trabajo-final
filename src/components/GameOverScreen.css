@@ -1,0 +1,73 @@
+.game-over {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 24px 20px;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .game-over__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 4px;
+  }
+  
+  .game-over__subtitle {
+    color: #444444;
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  
+  .game-over__summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  
+  .game-over__stat {
+    background-color: #e8f1fc;
+    border: 1px solid #b6d4fe;
+    border-radius: 6px;
+    padding: 12px;
+  }
+  
+  .game-over__stat-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #084298;
+    margin-bottom: 4px;
+  }
+  
+  .game-over__stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111111;
+  }
+  
+  .game-over__button {
+    width: 100%;
+    margin-top: 18px;
+    background-color: #0b5ed7;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .game-over__button:hover {
+    background-color: #094db1;
+  }
+  
+  @media (max-width: 520px) {
+    .game-over__summary {
+      grid-template-columns: 1fr;
+    }
+  }

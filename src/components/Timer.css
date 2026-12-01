@@ -1,79 +1,74 @@
 .timer {
-    background-color: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 0.85rem 1rem;
-    margin-bottom: 1rem;
+    background-color: #f9f9f9;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
   }
   
   .timer__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    gap: 8px;
+    margin-bottom: 6px;
   }
   
   .timer__label {
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
   }
   
   .timer__seconds {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #0f172a;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
   }
   
   .timer__bar {
     width: 100%;
-    height: 10px;
-    border: none;
-    border-radius: 999px;
+    height: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
     overflow: hidden;
     appearance: none;
   }
   
   .timer__bar::-webkit-progress-bar {
-    background-color: #cbd5e1;
-    border-radius: 999px;
+    background-color: #e6e6e6;
   }
   
   .timer__bar::-webkit-progress-value {
-    background-color: #16a34a;
-    border-radius: 999px;
+    background-color: #198754;
     transition: width 0.3s linear;
   }
   
   .timer__bar::-moz-progress-bar {
-    background-color: #16a34a;
-    border-radius: 999px;
+    background-color: #198754;
   }
   
   .timer--warning .timer__bar::-webkit-progress-value {
-    background-color: #d97706;
+    background-color: #e0a800;
   }
   
   .timer--warning .timer__bar::-moz-progress-bar {
-    background-color: #d97706;
+    background-color: #e0a800;
   }
   
   .timer--danger {
-    background-color: #fef2f2;
-    border-color: #ef4444;
+    background-color: #fff2f2;
+    border-color: #dc3545;
   }
   
   .timer--danger .timer__seconds {
-    color: #991b1b;
+    color: #842029;
   }
   
   .timer--danger .timer__bar::-webkit-progress-value {
-    background-color: #dc2626;
+    background-color: #dc3545;
   }
   
   .timer--danger .timer__bar::-moz-progress-bar {
-    background-color: #dc2626;
+    background-color: #dc3545;
   }

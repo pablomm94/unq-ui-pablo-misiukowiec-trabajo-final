@@ -1,10 +1,11 @@
 .feedback-message {
-    background-color: #fef2f2;
-    border: 1px solid #fca5a5;
-    color: #991b1b;
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+    color: #842029;
     font-weight: 600;
-    padding: 0.7rem 0.95rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
     text-align: center;
   }

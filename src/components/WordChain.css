@@ -1,0 +1,49 @@
+.word-chain {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e0e0e0;
+    text-align: left;
+  }
+  
+  .word-chain__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 10px;
+  }
+  
+  .word-chain__empty {
+    color: #666666;
+    font-size: 14px;
+  }
+  
+  .word-chain__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  
+  .word-chain__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #f1f1f1;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    padding: 5px 10px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  
+  .word-chain__word {
+    font-weight: 600;
+    color: #111111;
+  }
+  
+  .word-chain__points {
+    font-size: 13px;
+    font-weight: 600;
+    color: #084298;
+  }
