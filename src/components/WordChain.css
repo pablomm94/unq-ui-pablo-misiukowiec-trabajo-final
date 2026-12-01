@@ -25,8 +25,12 @@
     list-style: none;
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     gap: 8px;
     width: 100%;
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 4px;
   }
   
   .word-chain__item {
