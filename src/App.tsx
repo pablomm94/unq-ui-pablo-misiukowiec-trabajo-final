@@ -162,43 +162,55 @@ function App() {
         <h1 className="app-title">Palabras Encadenadas</h1>
       </header>
 
-      <main className="app-main">
-        {status === "playing" ? (
-          <section className="game-board" aria-label="Tablero de juego">
-            <Timer
-              secondsLeft={timeLeft}
-              maxSeconds={TURN_DURATION_SECONDS}
-              hasStarted={words.length > 0}
-            />
-
-            <ScoreBoard score={totalScore} wordCount={words.length} />
-
-            <WordInput
-              onSubmitWord={handleWordSubmit}
-              onValueChange={handleInputChange}
-              isValidating={isValidating}
-              hasChainError={hasChainError}
-              requiredLetter={requiredLetter}
-            />
-
-            <FeedbackMessage message={errorMessage} />
-
+      <main
+        className={`app-layout ${
+          status === "finished" ? "app-layout--finished" : ""
+        }`}
+      >
+        {status === "playing" && (
+          <aside className="app-layout__left">
             <WordChain
               words={words}
               title="Cadena actual"
               emptyMessage="Todavía no ingresaste palabras."
             />
-          </section>
-        ) : (
-          <GameOverScreen
-            finalScore={totalScore}
-            words={words}
-            onSaveScore={handleSaveScore}
-            onPlayAgain={handlePlayAgain}
-          />
+          </aside>
         )}
 
-        <Leaderboard entries={leaderboard} />
+        <div className="app-layout__center">
+          {status === "playing" ? (
+            <section className="game-board" aria-label="Tablero de juego">
+              <Timer
+                secondsLeft={timeLeft}
+                maxSeconds={TURN_DURATION_SECONDS}
+                hasStarted={words.length > 0}
+              />
+
+              <ScoreBoard score={totalScore} wordCount={words.length} />
+
+              <WordInput
+                onSubmitWord={handleWordSubmit}
+                onValueChange={handleInputChange}
+                isValidating={isValidating}
+                hasChainError={hasChainError}
+                requiredLetter={requiredLetter}
+              />
+
+              <FeedbackMessage message={errorMessage} />
+            </section>
+          ) : (
+            <GameOverScreen
+              finalScore={totalScore}
+              words={words}
+              onSaveScore={handleSaveScore}
+              onPlayAgain={handlePlayAgain}
+            />
+          )}
+        </div>
+
+        <aside className="app-layout__right">
+          <Leaderboard entries={leaderboard} />
+        </aside>
       </main>
     </div>
   );

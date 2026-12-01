@@ -1,5 +1,4 @@
 .leaderboard {
-    margin-top: 20px;
     background-color: #ffffff;
     border: 1px solid #cccccc;
     border-radius: 8px;
@@ -46,7 +45,7 @@
   }
   
   .leaderboard__name {
-    max-width: 150px;
+    max-width: 130px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

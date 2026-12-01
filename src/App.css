@@ -1,5 +1,5 @@
 .app-container {
-    max-width: 680px;
+    max-width: 1140px;
     width: 100%;
     margin: 0 auto;
     padding: 24px 16px 40px;
@@ -7,14 +7,32 @@
   
   .app-header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
   
   .app-title {
     font-size: 28px;
     font-weight: 700;
     color: #111111;
-    margin-bottom: 6px;
+  }
+  
+  .app-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(340px, 1.3fr) minmax(260px, 1.1fr);
+    gap: 18px;
+    align-items: start;
+    width: 100%;
+  }
+  
+  .app-layout--finished .app-layout__center {
+    grid-column: 1 / 3;
+  }
+  
+  .app-layout__left,
+  .app-layout__center,
+  .app-layout__right {
+    min-width: 0;
+    width: 100%;
   }
   
   .game-board {
@@ -23,4 +41,30 @@
     border-radius: 8px;
     padding: 20px;
     width: 100%;
+  }
+  
+  @media (max-width: 920px) {
+    .app-layout {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    .app-layout__center,
+    .app-layout--finished .app-layout__center {
+      grid-column: 1 / -1;
+      order: 1;
+    }
+  
+    .app-layout__left {
+      order: 2;
+    }
+  
+    .app-layout__right {
+      order: 3;
+    }
+  }
+  
+  @media (max-width: 620px) {
+    .app-layout {
+      grid-template-columns: 1fr;
+    }
   }
