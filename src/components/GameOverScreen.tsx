@@ -1,17 +1,31 @@
+import { useState, type FormEvent } from "react";
 import { WordChain } from "./WordChain";
 import "./GameOverScreen.css";
 
 interface GameOverScreenProps {
   finalScore: number;
   words: string[];
+  onSaveScore: (playerName: string) => void;
   onPlayAgain: () => void;
 }
 
 export function GameOverScreen({
   finalScore,
   words,
+  onSaveScore,
   onPlayAgain,
 }: GameOverScreenProps) {
+  const [playerName, setPlayerName] = useState("");
+  const [hasSaved, setHasSaved] = useState(false);
+
+  const handleSaveSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (hasSaved || finalScore <= 0) return;
+
+    onSaveScore(playerName);
+    setHasSaved(true);
+  };
+
   return (
     <section className="game-over" aria-label="Fin de partida">
       <h2 className="game-over__title">¡Partida finalizada!</h2>
@@ -33,6 +47,29 @@ export function GameOverScreen({
         title="Cadena formada"
         emptyMessage="No se encadenaron palabras."
       />
+
+      {finalScore > 0 && (
+        <div className="game-over__save-box">
+          {hasSaved ? (
+            <p className="game-over__saved">Puntaje guardado en el Top 10.</p>
+          ) : (
+            <form className="game-over__form" onSubmit={handleSaveSubmit}>
+              <input
+                type="text"
+                className="game-over__input"
+                value={playerName}
+                onChange={(e) => setPlayerName(e.target.value)}
+                placeholder="Tu nombre (opcional)"
+                maxLength={15}
+                autoComplete="off"
+              />
+              <button type="submit" className="game-over__save-button">
+                Guardar puntaje
+              </button>
+            </form>
+          )}
+        </div>
+      )}
 
       <button
         type="button"

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { FeedbackMessage } from "./components/FeedbackMessage";
 import { GameOverScreen } from "./components/GameOverScreen";
+import { Leaderboard } from "./components/Leaderboard";
 import { ScoreBoard } from "./components/ScoreBoard";
 import { Timer } from "./components/Timer";
 import { WordChain } from "./components/WordChain";
 import { WordInput } from "./components/WordInput";
+import { leaderboardService } from "./services/leaderboardService";
 import { validateWordInDictionary } from "./services/wordApiService";
-import type { GameStatus } from "./types/game";
+import type { GameStatus, LeaderboardEntry } from "./types/game";
 import {
   calculateTotalScore,
   followsChainRule,
@@ -26,6 +28,9 @@ function App() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [hasChainError, setHasChainError] = useState(false);
   const [isValidating, setIsValidating] = useState(false);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(() =>
+    leaderboardService.getTopScores()
+  );
 
   const statusRef = useRef<GameStatus>(status);
   statusRef.current = status;
@@ -133,6 +138,15 @@ function App() {
     }
   };
 
+  const handleSaveScore = (playerName: string) => {
+    const updatedScores = leaderboardService.saveScore(
+      playerName,
+      totalScore,
+      words.length
+    );
+    setLeaderboard(updatedScores);
+  };
+
   const handlePlayAgain = () => {
     setWords([]);
     setTimeLeft(TURN_DURATION_SECONDS);
@@ -179,9 +193,12 @@ function App() {
           <GameOverScreen
             finalScore={totalScore}
             words={words}
+            onSaveScore={handleSaveScore}
             onPlayAgain={handlePlayAgain}
           />
         )}
+
+        <Leaderboard entries={leaderboard} />
       </main>
     </div>
   );

@@ -48,9 +48,64 @@
     color: #111111;
   }
   
+  .game-over__save-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+  }
+  
+  .game-over__form {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .game-over__input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1px solid #999999;
+    border-radius: 6px;
+    color: #111111;
+    background-color: #ffffff;
+  }
+  
+  .game-over__input:focus {
+    outline: 2px solid #0b5ed7;
+    border-color: #0b5ed7;
+  }
+  
+  .game-over__save-button {
+    background-color: #198754;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  .game-over__save-button:hover {
+    background-color: #157347;
+  }
+  
+  .game-over__saved {
+    background-color: #d1e7dd;
+    border: 1px solid #badbcc;
+    color: #0f5132;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+  
   .game-over__button {
     width: 100%;
-    margin-top: 18px;
+    margin-top: 14px;
     background-color: #0b5ed7;
     color: #ffffff;
     border: none;
@@ -69,5 +124,9 @@
   @media (max-width: 520px) {
     .game-over__summary {
       grid-template-columns: 1fr;
+    }
+  
+    .game-over__form {
+      flex-direction: column;
     }
   }
