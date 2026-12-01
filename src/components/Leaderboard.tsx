@@ -7,8 +7,8 @@ interface LeaderboardProps {
 
 export function Leaderboard({ entries }: LeaderboardProps) {
   return (
-    <section className="leaderboard" aria-label="Mejores 10 puntajes">
-      <h2 className="leaderboard__title">Mejores 10 puntajes</h2>
+    <section className="leaderboard" aria-label="Top 10">
+      <h2 className="leaderboard__title">Top diez jugadores</h2>
 
       {entries.length === 0 ? (
         <p className="leaderboard__empty">
