@@ -28,7 +28,7 @@
     align-content: flex-start;
     gap: 8px;
     width: 100%;
-    max-height: 230px;
+    max-height: 415px;
     overflow-y: auto;
     padding-right: 4px;
   }
@@ -54,4 +54,10 @@
     font-size: 13px;
     font-weight: 600;
     color: #084298;
+  }
+  
+  @media (max-width: 620px) {
+    .word-chain__list {
+      max-height: 220px;
+    }
   }
