@@ -42,6 +42,11 @@
     background-color: #999999;
     cursor: not-allowed;
   }
+
+  .word-input-form__field:read-only {
+    background-color: #f2f2f2;
+    color: #555555;
+  }
   
   @media (max-width: 520px) {
     .word-input-form {

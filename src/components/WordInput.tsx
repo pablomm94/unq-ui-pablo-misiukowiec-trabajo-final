@@ -26,10 +26,14 @@ import {
     const inputRef = useRef<HTMLInputElement>(null);
   
     useEffect(() => {
-      inputRef.current?.focus();
-    }, [requiredLetter]);
+      if (!isValidating) {
+        inputRef.current?.focus();
+      }
+    }, [isValidating, requiredLetter]);
   
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+      if (isValidating) return;
+  
       const nextValue = event.target.value;
       setValue(nextValue);
       onValueChange(nextValue);
@@ -43,10 +47,6 @@ import {
       if (accepted) {
         setValue("");
       }
-  
-      window.requestAnimationFrame(() => {
-        inputRef.current?.focus();
-      });
     };
   
     return (
@@ -62,7 +62,7 @@ import {
               ? `Empieza con "${requiredLetter.toUpperCase()}"`
               : "Escribí una palabra"
           }
-          disabled={isValidating}
+          readOnly={isValidating}
           autoFocus
           autoComplete="off"
         />
