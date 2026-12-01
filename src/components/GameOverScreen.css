@@ -1,85 +1,85 @@
 .game-over {
-    background-color: #ffffff;
-    border: 1px solid #cccccc;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 24px 20px;
     width: 100%;
     text-align: center;
   }
-  
+   
   .game-over__title {
     font-size: 24px;
     font-weight: 700;
-    color: #111111;
+    color: var(--color-text-strong);
     margin-bottom: 4px;
   }
-  
+   
   .game-over__subtitle {
-    color: #444444;
+    color: var(--color-text-secondary);
     font-size: 15px;
     line-height: 1.4;
     margin-bottom: 18px;
   }
-  
+   
   .game-over__summary {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     margin-bottom: 18px;
   }
-  
+   
   .game-over__stat {
-    background-color: #e8f1fc;
-    border: 1px solid #b6d4fe;
+    background-color: var(--color-info-bg);
+    border: 1px solid var(--color-info-border);
     border-radius: 6px;
     padding: 12px;
   }
-  
+   
   .game-over__stat-label {
     display: block;
     font-size: 14px;
     font-weight: 600;
-    color: #084298;
+    color: var(--color-info-text);
     margin-bottom: 4px;
   }
-  
+   
   .game-over__stat-value {
     font-size: 24px;
     font-weight: 700;
-    color: #111111;
+    color: var(--color-text-strong);
   }
-  
+   
   .game-over__save-box {
     margin-top: 18px;
     padding-top: 16px;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--color-border-subtle);
   }
-  
+   
   .game-over__form {
     display: flex;
     gap: 8px;
   }
-  
+   
   .game-over__input {
     flex: 1;
     min-width: 0;
     padding: 10px 12px;
     font-size: 15px;
     font-family: inherit;
-    border: 1px solid #999999;
+    border: 1px solid var(--color-border-strong);
     border-radius: 6px;
-    color: #111111;
-    background-color: #ffffff;
+    color: var(--color-text-strong);
+    background-color: var(--color-surface);
   }
-  
+   
   .game-over__input:focus {
-    outline: 2px solid #0b5ed7;
-    border-color: #0b5ed7;
+    outline: 2px solid var(--color-primary);
+    border-color: var(--color-primary);
   }
-  
+   
   .game-over__save-button {
-    background-color: #198754;
-    color: #ffffff;
+    background-color: var(--color-success);
+    color: var(--color-on-accent);
     border: none;
     border-radius: 6px;
     padding: 10px 16px;
@@ -89,26 +89,26 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  
+   
   .game-over__save-button:hover {
-    background-color: #157347;
+    background-color: var(--color-success-hover);
   }
-  
+   
   .game-over__saved {
-    background-color: #d1e7dd;
-    border: 1px solid #badbcc;
-    color: #0f5132;
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success-border);
+    color: var(--color-success-text);
     font-weight: 600;
     font-size: 14px;
     padding: 10px 12px;
     border-radius: 6px;
   }
-  
+   
   .game-over__button {
     width: 100%;
     margin-top: 14px;
-    background-color: #0b5ed7;
-    color: #ffffff;
+    background-color: var(--color-primary);
+    color: var(--color-on-accent);
     border: none;
     border-radius: 6px;
     padding: 12px 18px;
@@ -117,16 +117,16 @@
     font-weight: 600;
     cursor: pointer;
   }
-  
+   
   .game-over__button:hover {
-    background-color: #094db1;
+    background-color: var(--color-primary-hover);
   }
-  
+   
   @media (max-width: 520px) {
     .game-over__summary {
       grid-template-columns: 1fr;
     }
-  
+   
     .game-over__form {
       flex-direction: column;
     }

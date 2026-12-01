@@ -1,26 +1,26 @@
 .word-chain {
-    background-color: #ffffff;
-    border: 1px solid #cccccc;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 20px;
     width: 100%;
     text-align: left;
   }
-  
+   
   .word-chain__title {
     font-size: 18px;
     font-weight: 700;
-    color: #111111;
+    color: var(--color-text-strong);
     margin-bottom: 12px;
     text-align: center;
   }
-  
+   
   .word-chain__empty {
-    color: #666666;
+    color: var(--color-text-muted);
     font-size: 14px;
     text-align: center;
   }
-  
+   
   .word-chain__list {
     list-style: none;
     display: flex;
@@ -32,33 +32,33 @@
     overflow-y: auto;
     padding-right: 4px;
   }
-  
+   
   .word-chain__item {
     display: inline-flex;
     align-items: baseline;
     gap: 7px;
-    background-color: #f1f1f1;
-    border: 1px solid #cccccc;
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     padding: 5px 12px 7px;
     max-width: 100%;
     overflow-wrap: anywhere;
   }
-  
+   
   .word-chain__word {
     font-size: 16px;
     font-weight: 600;
     line-height: 20px;
-    color: #111111;
+    color: var(--color-text-strong);
   }
-  
+   
   .word-chain__points {
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
-    color: #084298;
+    color: var(--color-info-text);
   }
-  
+   
   @media (max-width: 620px) {
     .word-chain__list {
       max-height: 220px;

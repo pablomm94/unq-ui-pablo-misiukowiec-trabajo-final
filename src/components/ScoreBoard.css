@@ -4,25 +4,25 @@
     gap: 12px;
     margin-bottom: 14px;
   }
-  
+   
   .scoreboard__item {
-    background-color: #f9f9f9;
-    border: 1px solid #dddddd;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 6px;
     padding: 10px;
     text-align: center;
   }
-  
+   
   .scoreboard__label {
     display: block;
     font-size: 14px;
     font-weight: 600;
-    color: #444444;
+    color: var(--color-text-secondary);
     margin-bottom: 2px;
   }
-  
+   
   .scoreboard__value {
     font-size: 22px;
     font-weight: 700;
-    color: #111111;
+    color: var(--color-text-strong);
   }

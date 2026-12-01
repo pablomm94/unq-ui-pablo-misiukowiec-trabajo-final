@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { MAX_PLAYER_NAME_LENGTH } from "../constants/gameConstants";
 import { WordChain } from "./WordChain";
 import "./GameOverScreen.css";
 
@@ -62,7 +63,7 @@ export function GameOverScreen({
                 value={playerName}
                 onChange={(e) => setPlayerName(e.target.value)}
                 placeholder="Tu nombre (opcional)"
-                maxLength={15}
+                maxLength={MAX_PLAYER_NAME_LENGTH}
                 autoComplete="off"
               />
               <button type="submit" className="game-over__save-button">

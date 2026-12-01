@@ -58,7 +58,6 @@ class LocalStorageLeaderboardService implements LeaderboardStorage {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedScores));
     } catch {
-      // Si el almacenamiento está bloqueado o lleno, devolvemos el listado en memoria
     }
 
     return updatedScores;
