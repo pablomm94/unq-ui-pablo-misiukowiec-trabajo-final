@@ -15,14 +15,21 @@ class LocalStorageLeaderboardService implements LeaderboardStorage {
     }
   }
 
-  saveScore(score: number, wordCount: number): LeaderboardEntry[] {
+  saveScore(
+    playerName: string,
+    score: number,
+    wordCount: number
+  ): LeaderboardEntry[] {
     if (score <= 0 || wordCount <= 0) {
       return this.getTopScores();
     }
 
+    const cleanName = playerName.trim() || "Anónimo";
     const currentScores = this.getTopScores();
+
     const newEntry: LeaderboardEntry = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      playerName: cleanName,
       score,
       wordCount,
       date: new Date().toLocaleDateString("es-AR", {
@@ -39,6 +46,7 @@ class LocalStorageLeaderboardService implements LeaderboardStorage {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedScores));
     } catch {
+      // Si el almacenamiento está bloqueado o lleno, devolvemos el listado en memoria
     }
 
     return updatedScores;
