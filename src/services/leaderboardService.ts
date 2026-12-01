@@ -32,11 +32,6 @@ class LocalStorageLeaderboardService implements LeaderboardStorage {
       playerName: cleanName,
       score,
       wordCount,
-      date: new Date().toLocaleDateString("es-AR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
     };
 
     const updatedScores = [...currentScores, newEntry]

@@ -57,10 +57,6 @@
   }
   
   @media (max-width: 480px) {
-    .leaderboard__col-date {
-      display: none;
-    }
-  
     .leaderboard__table th,
     .leaderboard__table td {
       padding: 8px 6px;

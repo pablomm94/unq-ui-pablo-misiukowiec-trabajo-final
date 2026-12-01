@@ -22,7 +22,6 @@ export function Leaderboard({ entries }: LeaderboardProps) {
               <th>Jugador</th>
               <th>Puntaje</th>
               <th>Palabras</th>
-              <th className="leaderboard__col-date">Fecha</th>
             </tr>
           </thead>
           <tbody>
@@ -32,7 +31,6 @@ export function Leaderboard({ entries }: LeaderboardProps) {
                 <td className="leaderboard__name">{entry.playerName}</td>
                 <td className="leaderboard__score">{entry.score}</td>
                 <td>{entry.wordCount}</td>
-                <td className="leaderboard__col-date">{entry.date}</td>
               </tr>
             ))}
           </tbody>

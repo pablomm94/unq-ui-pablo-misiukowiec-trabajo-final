@@ -5,7 +5,6 @@ export interface LeaderboardEntry {
   playerName: string;
   score: number;
   wordCount: number;
-  date: string;
 }
 
 export interface LeaderboardStorage {
