@@ -5,6 +5,7 @@ import "./GameOverScreen.css";
 interface GameOverScreenProps {
   finalScore: number;
   words: string[];
+  canSaveScore: boolean;
   onSaveScore: (playerName: string) => void;
   onPlayAgain: () => void;
 }
@@ -12,6 +13,7 @@ interface GameOverScreenProps {
 export function GameOverScreen({
   finalScore,
   words,
+  canSaveScore,
   onSaveScore,
   onPlayAgain,
 }: GameOverScreenProps) {
@@ -20,7 +22,7 @@ export function GameOverScreen({
 
   const handleSaveSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (hasSaved || finalScore <= 0) return;
+    if (hasSaved || !canSaveScore) return;
 
     onSaveScore(playerName);
     setHasSaved(true);
@@ -48,7 +50,7 @@ export function GameOverScreen({
         emptyMessage="No se encadenaron palabras."
       />
 
-      {finalScore > 0 && (
+      {(canSaveScore || hasSaved) && (
         <div className="game-over__save-box">
           {hasSaved ? (
             <p className="game-over__saved">Puntaje guardado en el Top 10.</p>

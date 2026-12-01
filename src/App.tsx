@@ -202,6 +202,10 @@ function App() {
             <GameOverScreen
               finalScore={totalScore}
               words={words}
+              canSaveScore={leaderboardService.qualifiesForTopScores(
+                totalScore,
+                words.length
+              )}
               onSaveScore={handleSaveScore}
               onPlayAgain={handlePlayAgain}
             />

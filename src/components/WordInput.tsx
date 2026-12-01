@@ -59,7 +59,7 @@ import {
           onChange={handleChange}
           placeholder={
             requiredLetter
-              ? `Empieza con "${requiredLetter.toUpperCase()}"`
+              ? `Palabra que comienza con "${requiredLetter.toUpperCase()}"`
               : "Escribí una palabra"
           }
           readOnly={isValidating}

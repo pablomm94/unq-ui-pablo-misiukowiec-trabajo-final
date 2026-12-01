@@ -9,6 +9,7 @@ export interface LeaderboardEntry {
 
 export interface LeaderboardStorage {
   getTopScores: () => LeaderboardEntry[];
+  qualifiesForTopScores: (score: number, wordCount: number) => boolean;
   saveScore: (
     playerName: string,
     score: number,

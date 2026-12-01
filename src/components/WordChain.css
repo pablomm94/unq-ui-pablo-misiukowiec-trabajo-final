@@ -35,7 +35,7 @@
   
   .word-chain__item {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 7px;
     background-color: #f1f1f1;
     border: 1px solid #cccccc;

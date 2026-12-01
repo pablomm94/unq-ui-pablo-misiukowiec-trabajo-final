@@ -15,12 +15,29 @@ class LocalStorageLeaderboardService implements LeaderboardStorage {
     }
   }
 
+  qualifiesForTopScores(score: number, wordCount: number): boolean {
+    if (score <= 0 || wordCount <= 0) {
+      return false;
+    }
+
+    const currentScores = this.getTopScores();
+    if (currentScores.length < MAX_ENTRIES) {
+      return true;
+    }
+
+    const tenthEntry = currentScores[MAX_ENTRIES - 1];
+    return (
+      score > tenthEntry.score ||
+      (score === tenthEntry.score && wordCount > tenthEntry.wordCount)
+    );
+  }
+
   saveScore(
     playerName: string,
     score: number,
     wordCount: number
   ): LeaderboardEntry[] {
-    if (score <= 0 || wordCount <= 0) {
+    if (!this.qualifiesForTopScores(score, wordCount)) {
       return this.getTopScores();
     }
 
