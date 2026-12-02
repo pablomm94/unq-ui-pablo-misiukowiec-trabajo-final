@@ -1,6 +1,6 @@
 import type { LeaderboardEntry, LeaderboardStorage } from "../types/game";
 
-const STORAGE_KEY = "palabras_encadenadas_top10";
+const STORAGE_KEY = "unq-ui-pablo-misiukowiec-top10";
 const MAX_ENTRIES = 10;
 
 class LocalStorageLeaderboardService implements LeaderboardStorage {
